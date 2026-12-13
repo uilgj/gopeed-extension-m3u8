@@ -1,0 +1,16 @@
+# 依赖与构建产物
+node_modules/
+dist/
+
+# 测试/调试产生的东西
+.tmp-merge-test/
+*.mp4
+*.ts
+*.m4s
+*.log
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

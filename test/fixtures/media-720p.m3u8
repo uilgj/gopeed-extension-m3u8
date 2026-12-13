@@ -1,0 +1,16 @@
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-TARGETDURATION:10
+#EXT-X-MEDIA-SEQUENCE:0
+#EXT-X-PLAYLIST-TYPE:VOD
+#EXT-X-MAP:URI="init.mp4"
+#EXT-X-KEY:METHOD=AES-128,URI="key.bin",IV=0x00000000000000000000000000000001
+#EXTINF:9.009,
+../seg/segment0.ts
+#EXTINF:9.009,
+../seg/segment1.ts
+#EXTINF:8.341,
+/abs/segment2.ts
+#EXTINF:5.000,
+https://cdn.example.com/videos/demo/seg/segment3.ts
+#EXT-X-ENDLIST

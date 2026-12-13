@@ -1,0 +1,83 @@
+{
+  "name": "m3u8",
+  "author": "your-name",
+  "title": "M3U8 / HLS 视频下载",
+  "description": "粘贴 m3u8 链接即可下载 HLS 视频：自动识别主播放列表、按清晰度选择码流、携带 Referer/Cookie/UA 等请求头，并交给 Gopeed 下载。",
+  "icon": "icon.png",
+  "version": "1.0.0",
+  "homepage": "https://github.com/your-name/gopeed-extension-m3u8",
+  "repository": {
+    "url": "https://github.com/your-name/gopeed-extension-m3u8"
+  },
+  "scripts": [
+    {
+      "event": "onResolve",
+      "match": {
+        "urls": [
+          "*://*/*.m3u8",
+          "*://*/*.m3u8*",
+          "*://*/*.m3u8?*"
+        ]
+      },
+      "entry": "index.js"
+    }
+  ],
+  "settings": [
+    {
+      "name": "mode",
+      "title": "下载模式",
+      "description": "native = 交给 Gopeed 原生 HLS 引擎下载并合并成单个视频（需要 Gopeed 2.0.0 及以上）；segments = 展开为 .ts 分片逐个下载（兼容 1.x，需要自己合并）",
+      "type": "string",
+      "value": "native"
+    },
+    {
+      "name": "quality",
+      "title": "清晰度",
+      "description": "best = 最高码率；worst = 最低码率；720 = 不超过 720p 的最高画质（数字可自行改成 480 / 1080 等）",
+      "type": "string",
+      "value": "best"
+    },
+    {
+      "name": "outExt",
+      "title": "输出文件后缀",
+      "description": "native 模式下输出文件的后缀名，例如 mp4、ts、mkv",
+      "type": "string",
+      "value": "mp4"
+    },
+    {
+      "name": "referer",
+      "title": "Referer",
+      "description": "部分站点的 m3u8 和分片会校验 Referer，被 403 时填这个，例如 https://www.example.com/",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "name": "userAgent",
+      "title": "User-Agent",
+      "description": "自定义 User-Agent，留空则不覆盖",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "name": "cookie",
+      "title": "Cookie",
+      "description": "需要登录态才能下载时填这里",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "name": "fingerprint",
+      "title": "TLS 指纹模拟",
+      "description": "none / chrome / firefox / safari，部分站点会校验 TLS 指纹，可尝试 chrome",
+      "type": "string",
+      "value": "none"
+    },
+    {
+      "name": "maxSegments",
+      "title": "分片数量上限",
+      "description": "segments 模式下允许的最大分片数，超过则报错提示改用 native 模式，避免一次创建上万个文件",
+      "type": "number",
+      "value": 3000
+    }
+  ]
+}
